@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>danceXdrip collab</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body, html { height: 100%; width: 100%; overflow: hidden; }
+
+  /* General button styling */
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+  }
+
+  /* Page 1 styles */
+  #page1 {
+    background-color: #6b0068;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  #logos img {
+    width: 120px;
+    height: auto;
+  }
+
+  #logos span {
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+  }
+
+  #subscribe-btn {
+    background-color: #8c4c8a;
+    margin-top: 40px;
+  }
+
+  #loader {
+    margin-top: 20px;
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    display: none;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Page 2 styles */
+  #page2 {
+    background-color: #8c4c8a;
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    color: white;
+    padding: 40px;
+    overflow-y: auto;
+  }
+
+  #page2 p {
+    font-size: 18px;
+    white-space: pre-line;
+    line-height: 1.6;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  #next-btn {
+    background-color: #6b0068;
+    margin-top: 30px;
+  }
+
+  /* Page 3 styles */
+  #page3 {
+    background-color: #8c4c8a;
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  #cat {
+    width: 150px;
+    border-radius: 10px;
+  }
+
+  #page3 h1 {
+    color: white;
+    margin: 20px 0;
+  }
+
+  #yes-btn {
+    background-color: #6b0068;
+    margin-right: 10px;
+  }
+
+  #no-btn {
+    background-color: #6b0068;
+    position: relative;
+  }
+
+  #love-text {
+    color: white;
+    margin-top: 20px;
+    font-size: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <div id="logos">
+    <img src="https://i.postimg.cc/CMP2bRft/drip.jpg" alt="Drip">
+    <span>X</span>
+    <img src="https://i.postimg.cc/bYC51Z2K/dance-LUMS.jpg" alt="Dance LUMS">
+  </div>
+  <button id="subscribe-btn">Subscribe to updates</button>
+  <div id="loader"></div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+  <p>
+Areeba, meri jaan.
+I still remember that day when you entered the room at El-Sheddai. Among all other people, you were like a bright ray of sunshine that I couldn't ignore. The way you interacted with the kids, the way you smiled, the way you were just yourself, not trying to impress anybody.
+I thought that uni would make me move on but every once in a while, I'd be thinking "yaar bandi wohi sahi thi".
+After meeting you in LUMS, this feeling grew stronger but I knew it was too late. It felt like I had lost something precious, something that was never mine but kya hi baat hoti agar meri hou jaati. Even if you couldn't be mine, I loved having you as a best friend. Someone you can vibe with and vent to too.
+These past 2 months, I fell in love with you, again. It felt like the love never went away. It was just pushed down somewhere deep. You have taught me how to love. How to take care of people around you and your loved ones. You have made me the man I never thought I'll ever be.
+You're not only my love, but also my best friend. I want to spend every minute of my life with you. I want a life listening to you, speaking to you. I want to be there in your good times, your bad times. When you're energetic or when you're feeling down. I want to be there to hug you when you get tired of the world. I want to dance with you in the rain, flirt with you while making food in kitchen. I want our kids to believe in love. You are my dream girl. I have never been sure of anything more. I promise that there won't be a day when my love fades, even for a second.
+  </p>
+  <button id="next-btn">Soo....</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3">
+  <img id="cat" src="https://i.postimg.cc/05W47zJt/cat.jpg" alt="Cat">
+  <h1>Will you be my Geet?</h1>
+  <div>
+    <button id="yes-btn">Yes</button>
+    <button id="no-btn">No</button>
+  </div>
+  <div id="love-text"></div>
+</div>
+
+<script>
+const subscribeBtn = document.getElementById('subscribe-btn');
+const loader = document.getElementById('loader');
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+const page3 = document.getElementById('page3');
+const nextBtn = document.getElementById('next-btn');
+const yesBtn = document.getElementById('yes-btn');
+const noBtn = document.getElementById('no-btn');
+const loveText = document.getElementById('love-text');
+
+subscribeBtn.addEventListener('click', () => {
+  loader.style.display = 'block';
+  setTimeout(() => {
+    page1.style.display = 'none';
+    page2.style.display = 'flex';
+    document.body.style.overflow = 'auto';
+  }, 1000); // 1s delay for fast rotation transition
+});
+
+nextBtn.addEventListener('click', () => {
+  page2.style.display = 'none';
+  page3.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+});
+
+yesBtn.addEventListener('click', () => {
+  loveText.innerText = "I love you meri jaan 💜";
+});
+
+noBtn.addEventListener('click', () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+});
+</script>
+</body>
+</html>
